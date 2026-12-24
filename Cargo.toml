@@ -1,0 +1,22 @@
+[package]
+name = "hpdcifc"
+version = "0.1.2"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "HPDCI_FieldController"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "=0.37.0", default-features = false, features = ["clipboard", "default_fonts", "wgpu"] }
+egui_extras = { version = "=0.37.0", default-features = false, features = ["svg"] }
+egui_plot = "=0.38.0"
+crc32fast = "1.5"
+
+[target.'cfg(windows)'.dependencies]
+libloading = "0.8.9"
+rfd = { version = "0.17", default-features = false }
+
+[profile.release]
+strip = true
